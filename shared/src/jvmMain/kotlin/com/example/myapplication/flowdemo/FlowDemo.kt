@@ -1,8 +1,13 @@
 package com.example.myapplication.flowdemo
 
+import com.example.myapplication.data.SumberLaporanPalsu
+import com.example.myapplication.data.muatAman
 import com.example.myapplication.data.pantauStatus
+import com.example.myapplication.model.StatusLaporan
 import com.example.myapplication.model.label
+import com.example.myapplication.model.ringkas
 import kotlin.system.measureTimeMillis
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
@@ -26,4 +31,20 @@ fun main() = runBlocking {
         .filter { it != "Menunggu Petugas" }
         .onEach { println("Log: $it") }
         .collect { println("Notifikasi: $it") }
+
+    // Tugas 3: SumberLaporanPalsu.pantau memancarkan 3 status dengan copy(status = ...)
+    println("\n=== SumberLaporanPalsu.pantau ===")
+    SumberLaporanPalsu().pantau(7).collect { laporan ->
+        println("${laporan.ringkas()} -> ${laporan.status.label()}")
+    }
+
+    // MuatAman & operator catch
+    println("\n=== muatAman & catch ===")
+    println(muatAman(7))
+    println(muatAman(0))
+    pantauStatus(7)
+        .onEach { if (it is StatusLaporan.Selesai) error("koneksi putus") }
+        .map { it.label() }
+        .catch { emit("Status tidak bisa dimuat") }
+        .collect { println(it) }
 }
