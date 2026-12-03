@@ -1,36 +1,18 @@
 package com.example.myapplication
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import com.example.myapplication.model.Laporan
+import com.example.myapplication.model.StatusLaporan
+import com.example.myapplication.ui.LayarUtama
+
+val contohLaporan = listOf(
+    Laporan(1, "Proyektor mati", "GKU 1 R201", null),
+    Laporan(2, "AC mati", "GKU 2 R305", null, StatusLaporan.Diproses("Pak Joko")),
+    Laporan(3, "Keran bocor", "Perpustakaan", null, StatusLaporan.Selesai("Keran diganti")),
+)
 
 @Composable
 fun App() = MaterialTheme {
-    var tampil by remember { mutableStateOf(false) }
-    Column(
-        modifier = Modifier.safeContentPadding().fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-    ) {
-        Text("LaporKampus")
-        Button(onClick = { tampil = !tampil }) {
-            Text("Cetak Platform")
-        }
-        AnimatedVisibility(tampil) {
-            Text("Halo dari ${getPlatform().name}")
-        }
-    }
+    LayarUtama(contohLaporan)
 }
