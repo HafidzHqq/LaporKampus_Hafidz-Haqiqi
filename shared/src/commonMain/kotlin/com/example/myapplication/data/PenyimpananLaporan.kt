@@ -23,4 +23,12 @@ object PenyimpananLaporan {
             lama + Laporan(id = idBaru, judul = judul, lokasi = lokasi, fotoUrl = null)
         }
     }
+
+    fun ubahStatus(id: Int, statusBaru: StatusLaporan) {
+        _daftar.update { lama ->
+            lama.map { laporan ->
+                if (laporan.id == id) laporan.copy(status = statusBaru) else laporan
+            }
+        }
+    }
 }

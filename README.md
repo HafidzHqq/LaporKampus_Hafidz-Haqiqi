@@ -13,8 +13,23 @@ Proyek latihan Kotlin Multiplatform & Compose Multiplatform (Android, iOS, Deskt
 - **Pertemuan 3:**
   - `commonMain/ui`: `SapaanPelapor`, `TombolAksi`, `LayarDaftar`, `BarisLokasi`, `LabelStatus`, `FotoLaporan`, `KartuLaporan`, `DaftarLaporan` (`LazyColumn`), `LayarUtama` (`Scaffold` + FAB), `ulangi()`.
 - **Pertemuan 4:**
-  - `commonMain/ui`: `FormLaporan` (`rememberSaveable`), `KolomTeks` stateless (judul, lokasi, deskripsi, galat), `FormLaporanUiState` (`bisaKirim` judul minimal 3 huruf), `FormLaporanViewModel` (`StateFlow`), `FormLaporanScreen`.
-  - `commonMain/data`: `PenyimpananLaporan` (`StateFlow` bersama antara form dan layar daftar).
+  - `commonMain/ui`: `FormLaporan`, `KolomTeks` stateless, `FormLaporanUiState` (`bisaKirim`), `FormLaporanViewModel`, `FormLaporanScreen`.
+  - `commonMain/data`: `PenyimpananLaporan`.
+- **Pertemuan 5:**
+  - `commonMain/nav`: `Rute.kt` (`@Serializable`), `Tab.kt`, `PindahTab.kt` (`popUpTo` + `saveState` + `launchSingleTop` + `restoreState`).
+  - `commonMain/ui`: `DetailUiState`, `DetailViewModel` (`stateIn`), `LayarDetail` (3 keadaan + update status reaktif), `FormLaporanScreen` dengan `LaunchedEffect` + `selesai`, dan `NavHost` + `NavigationBar` di `App.kt`.
+
+## Peta Navigasi LaporKampus
+```text
+[Tab Beranda: RuteBeranda (Daftar Laporan)]
+   ├── ketuk kartu (bawa id: Int) ──► [RuteDetail(id)] ── Kembali ──► [RuteBeranda]
+   └── tombol FAB (+) ──────────────► [RuteForm] ── selesai kirim ──► [RuteBeranda]
+
+[NavigationBar 3 Tab (pindahTab: popUpTo + saveState + launchSingleTop + restoreState)]
+   ├── Beranda (RuteBeranda)
+   ├── Asisten (RuteAsisten)
+   └── Profil  (RuteProfil)
+```
 
 ## Tangkapan Layar
 
