@@ -12,8 +12,11 @@ Proyek latihan Kotlin Multiplatform & Compose Multiplatform (Android, iOS, Deskt
   - `commonMain/data`: Coroutines (`ambilLaporan`, `ambilRiwayat`, `muatDetail` dengan `Dispatchers.IO`), Flow (`pantauStatus`, `Sumber<T>`, `SumberLaporanPalsu`, `muatAman`).
 - **Pertemuan 3:**
   - `commonMain/ui`: `SapaanPelapor`, `TombolAksi`, `LayarDaftar`, `BarisLokasi`, `LabelStatus`, `FotoLaporan`, `KartuLaporan`, `DaftarLaporan` (`LazyColumn`), `LayarUtama` (`Scaffold` + FAB), `ulangi()`.
+- **Pertemuan 4:**
+  - `commonMain/ui`: `FormLaporan` (`rememberSaveable`), `KolomTeks` stateless (judul, lokasi, deskripsi, galat), `FormLaporanUiState` (`bisaKirim` judul minimal 3 huruf), `FormLaporanViewModel` (`StateFlow`), `FormLaporanScreen`.
+  - `commonMain/data`: `PenyimpananLaporan` (`StateFlow` bersama antara form dan layar daftar).
 
-## Tangkapan Layar (Pertemuan 3)
+## Tangkapan Layar
 
 ### LayarUtama (Scaffold + LazyColumn)
 ![LayarUtama](screenshots/screenshot_layar_utama.png)
