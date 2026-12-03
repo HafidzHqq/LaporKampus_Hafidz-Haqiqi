@@ -9,3 +9,5 @@ data class Laporan(
 )
 
 fun Laporan.ringkas(): String = "#$id $judul, $lokasi"
+
+fun Laporan.adaFoto(): Boolean = fotoUrl?.isNotBlank() ?: false
