@@ -35,6 +35,7 @@ import com.example.myapplication.ui.DetailViewModel
 import com.example.myapplication.ui.FormLaporanScreen
 import com.example.myapplication.ui.FormLaporanViewModel
 import com.example.myapplication.ui.LayarDetail
+import com.example.myapplication.ui.LayarProfil
 import org.koin.compose.KoinApplication
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -94,7 +95,6 @@ fun LaporKampusApp() {
                 LayarDetail(
                     state = state,
                     kembali = { nav.popBackStack() },
-                    onUbahStatus = vm::ubahStatus,
                 )
             }
             composable<RuteForm> {
@@ -112,7 +112,7 @@ fun LaporKampusApp() {
                     onIsiManual = { nav.navigate(RuteForm) },
                 )
             }
-            composable<RuteProfil> { Text("Profil") }
+            composable<RuteProfil> { LayarProfil() }
         }
     }
 }

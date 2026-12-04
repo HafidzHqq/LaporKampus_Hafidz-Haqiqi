@@ -41,5 +41,5 @@ val uiModule = module {
     viewModel { FormLaporanViewModel(get(), getOrNull()) }
     viewModel { AsistenViewModel(get()) }
     viewModel { DaftarViewModel(get()) }
-    viewModel { (id: Int) -> DetailViewModel(id) }
+    viewModel { (id: Int) -> DetailViewModel(id, get()) }
 }
