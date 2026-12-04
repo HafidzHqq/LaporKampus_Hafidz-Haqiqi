@@ -10,24 +10,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.example.myapplication.ai.AsistenGemini
-import com.example.myapplication.ai.AsistenLaporan
-import com.example.myapplication.ai.AsistenPalsu
 import com.example.myapplication.data.DriverFactory
-import com.example.myapplication.data.LaporanApi
-import com.example.myapplication.data.Sumber
-import com.example.myapplication.data.SumberLaporanJaringan
-import com.example.myapplication.data.SumberLaporanOffline
-import com.example.myapplication.data.buatClient
+import com.example.myapplication.di.buatDataModule
+import com.example.myapplication.di.uiModule
 import com.example.myapplication.model.Laporan
 import com.example.myapplication.model.StatusLaporan
 import com.example.myapplication.nav.RuteAsisten
@@ -38,14 +30,14 @@ import com.example.myapplication.nav.RuteProfil
 import com.example.myapplication.nav.TAB
 import com.example.myapplication.nav.pindahTab
 import com.example.myapplication.ui.AsistenScreen
-import com.example.myapplication.ui.AsistenViewModel
 import com.example.myapplication.ui.DaftarScreen
-import com.example.myapplication.ui.DaftarViewModel
 import com.example.myapplication.ui.DetailViewModel
 import com.example.myapplication.ui.FormLaporanScreen
 import com.example.myapplication.ui.FormLaporanViewModel
 import com.example.myapplication.ui.LayarDetail
-import id.ac.itera.laporkampus.db.LaporKampusDb
+import org.koin.compose.KoinApplication
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 val contohLaporan = listOf(
     Laporan(1, "Proyektor mati", "GKU 1 R201", null),
@@ -58,15 +50,16 @@ fun App(
     driverFactory: DriverFactory,
     geminiApiKey: String = "",
 ) = MaterialTheme {
-    val db = remember { LaporKampusDb(driverFactory.createDriver()) }
-    val client = remember { buatClient(timeoutMillis = 15_000L) }
-    val api = remember { LaporanApi(client) }
-    val sumberOffline = remember { SumberLaporanOffline(db, api) }
-    val sumberJaringan: Sumber<Laporan> = remember { SumberLaporanJaringan(api) }
-    val asisten: AsistenLaporan = remember {
-        if (geminiApiKey.isNotBlank()) AsistenGemini(client, geminiApiKey) else AsistenPalsu()
+    KoinApplication(application = {
+        modules(buatDataModule(driverFactory, geminiApiKey), uiModule)
+    }) {
+        LaporKampusApp()
     }
-    val formVm = viewModel { FormLaporanViewModel(sumberJaringan, db.drafQueries) }
+}
+
+@Composable
+fun LaporKampusApp() {
+    val formVm: FormLaporanViewModel = koinViewModel()
     val nav = rememberNavController()
     Scaffold(
         bottomBar = {
@@ -89,16 +82,14 @@ fun App(
             modifier = Modifier.padding(padding),
         ) {
             composable<RuteBeranda> {
-                val vm = viewModel { DaftarViewModel(sumberOffline) }
                 DaftarScreen(
-                    vm = vm,
                     bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
                     bukaForm = { nav.navigate(RuteForm) },
                 )
             }
             composable<RuteDetail> { entry ->
                 val id = entry.toRoute<RuteDetail>().id
-                val vm = viewModel(key = "detail_$id") { DetailViewModel(id) }
+                val vm = koinViewModel<DetailViewModel>(key = "detail_$id") { parametersOf(id) }
                 val state by vm.uiState.collectAsState()
                 LayarDetail(
                     state = state,
@@ -113,9 +104,7 @@ fun App(
                 )
             }
             composable<RuteAsisten> {
-                val vm = viewModel { AsistenViewModel(asisten) }
                 AsistenScreen(
-                    vm = vm,
                     onPakaiSaran = { saran, deskripsi ->
                         formVm.terapkanSaran(saran, deskripsi)
                         nav.navigate(RuteForm)

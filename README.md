@@ -33,6 +33,9 @@ Proyek latihan Kotlin Multiplatform & Compose Multiplatform (Android, iOS, Deskt
   - `commonMain/ai`: `Pilihan.kt` (`KATEGORI`, `GEDUNG`, `URGENSI`), `Prompt.kt` (`susunPrompt`), `Skema.kt` (`Skema`, `SKEMA_SARAN`), `SaranLaporan.kt`, `GeminiDto.kt`, `AsistenLaporan.kt` (`AsistenPalsu`, `AsistenGagal`), dan `AsistenGemini.kt` (`generateContent` dengan structured output JSON).
   - `commonMain/ui`: `AsistenUiState` (`Kosong`, `Memuat`, `Saran`, `Gagal`), `AsistenViewModel`, `KartuSaran`, `AsistenScreen`, serta integrasi `terapkanSaran` ke `FormLaporanViewModel` (tetap bisa diubah manual sebelum menekan `Kirim`).
   - `GEMINI_API_KEY` dibaca dari `local.properties` lewat `BuildConfig` di Android dan `System.getenv("GEMINI_API_KEY")` di Desktop tanpa masuk ke riwayat Git.
+- **Pertemuan 10:**
+  - `commonMain/di`: `ModulAplikasi.kt` (`buatDataModule`, `dataModule`, `uiModule`), serta integrasi `KoinApplication` di `App.kt` dan `koinViewModel()` di `FormLaporanScreen`, `DaftarScreen`, `AsistenScreen`, dan `RuteDetail`.
+  - `commonTest`: `SumberUji` (`data/SumberUji.kt`), `FormLaporanUiStateTest` (4 test), `FormLaporanViewModelTest` (3 test), `AsistenViewModelTest` (3 test), `FormLaporanUiTest` (`runComposeUiTest`), dan `ModulAplikasiTest` (`KoinTest` + `stopKoin()`).
 
 ## Peta Navigasi LaporKampus
 ```text
@@ -62,3 +65,4 @@ Proyek latihan Kotlin Multiplatform & Compose Multiplatform (Android, iOS, Deskt
 ## Cara Menjalankan
 - **Desktop:** `./gradlew :shared:run`
 - **Android:** `./gradlew :androidApp:assembleDebug`
+- **Unit Test & UI Test:** `./gradlew :shared:jvmTest`

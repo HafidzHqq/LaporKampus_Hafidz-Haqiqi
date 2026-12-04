@@ -16,12 +16,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun DaftarScreen(
-    vm: DaftarViewModel,
     bukaDetail: (Int) -> Unit,
     bukaForm: () -> Unit,
+    vm: DaftarViewModel = koinViewModel(),
 ) {
     val laporan by vm.laporan.collectAsState()
     val pesan by vm.pesan.collectAsState()

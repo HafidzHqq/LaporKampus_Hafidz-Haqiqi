@@ -18,12 +18,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.myapplication.ai.SaranLaporan
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun AsistenScreen(
-    vm: AsistenViewModel,
     onPakaiSaran: (SaranLaporan, String) -> Unit,
     onIsiManual: () -> Unit = {},
+    vm: AsistenViewModel = koinViewModel(),
 ) {
     var deskripsi by rememberSaveable { mutableStateOf("") }
     val state by vm.ui.collectAsState()
