@@ -29,6 +29,10 @@ Proyek latihan Kotlin Multiplatform & Compose Multiplatform (Android, iOS, Deskt
 - **Pertemuan 8:**
   - `commonMain/platform` & `commonMain/domain`: `PenyediaLokasi` (`Koordinat`), `gedungTerdekat()`, `Pemberitahu` + `PemberitahuPalsu`, dan `expect fun rememberAmbilFoto`.
   - `androidMain`, `iosMain`, `jvmMain`: `actual fun rememberAmbilFoto` per platform, `TombolFoto` + `bukaPengaturan` (`Settings.ACTION_APPLICATION_DETAILS_SETTINGS`), izin `CAMERA` & `VIBRATE` di `AndroidManifest.xml`, serta `NSCameraUsageDescription` di `Info.plist`.
+- **Pertemuan 9:**
+  - `commonMain/ai`: `Pilihan.kt` (`KATEGORI`, `GEDUNG`, `URGENSI`), `Prompt.kt` (`susunPrompt`), `Skema.kt` (`Skema`, `SKEMA_SARAN`), `SaranLaporan.kt`, `GeminiDto.kt`, `AsistenLaporan.kt` (`AsistenPalsu`, `AsistenGagal`), dan `AsistenGemini.kt` (`generateContent` dengan structured output JSON).
+  - `commonMain/ui`: `AsistenUiState` (`Kosong`, `Memuat`, `Saran`, `Gagal`), `AsistenViewModel`, `KartuSaran`, `AsistenScreen`, serta integrasi `terapkanSaran` ke `FormLaporanViewModel` (tetap bisa diubah manual sebelum menekan `Kirim`).
+  - `GEMINI_API_KEY` dibaca dari `local.properties` lewat `BuildConfig` di Android dan `System.getenv("GEMINI_API_KEY")` di Desktop tanpa masuk ke riwayat Git.
 
 ## Peta Navigasi LaporKampus
 ```text

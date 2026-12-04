@@ -9,6 +9,9 @@ fun main() = application {
         onCloseRequest = ::exitApplication,
         title = "LaporKampus",
     ) {
-        App(DriverFactory())
+        App(
+            driverFactory = DriverFactory(),
+            geminiApiKey = System.getenv("GEMINI_API_KEY") ?: "",
+        )
     }
 }

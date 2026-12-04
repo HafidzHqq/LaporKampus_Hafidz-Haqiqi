@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -27,11 +29,15 @@ fun FormLaporanScreen(
         if (state.pesan == "Laporan terkirim") selesai()
     }
     Column(
-        modifier = Modifier.padding(16.dp),
+        modifier = Modifier
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         KolomTeks("Judul", state.judul, vm::ubahJudul, pesanGalat = state.galatJudul)
         KolomTeks("Lokasi", state.lokasi, vm::ubahLokasi)
+        KolomTeks("Kategori", state.kategori, vm::ubahKategori)
+        KolomTeks("Urgensi", state.urgensi, vm::ubahUrgensi)
         KolomTeks("Deskripsi", state.deskripsi, vm::ubahDeskripsi)
         OutlinedButton(onClick = ambilFoto) {
             Text("Ambil foto bukti")

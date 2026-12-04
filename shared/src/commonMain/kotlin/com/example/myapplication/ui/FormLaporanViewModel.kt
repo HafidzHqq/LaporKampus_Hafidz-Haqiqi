@@ -2,6 +2,7 @@ package com.example.myapplication.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.myapplication.ai.SaranLaporan
 import com.example.myapplication.data.Sumber
 import com.example.myapplication.data.SumberLaporanPalsu
 import com.example.myapplication.data.pesanUntuk
@@ -52,6 +53,24 @@ class FormLaporanViewModel(
 
     fun ubahDeskripsi(teks: String) =
         _uiState.update { it.copy(deskripsi = teks, pesan = null) }
+
+    fun ubahKategori(teks: String) =
+        _uiState.update { it.copy(kategori = teks, pesan = null) }
+
+    fun ubahUrgensi(teks: String) =
+        _uiState.update { it.copy(urgensi = teks, pesan = null) }
+
+    fun terapkanSaran(saran: SaranLaporan, deskripsi: String) {
+        _uiState.update {
+            it.copy(
+                lokasi = if (saran.gedung == "Tidak disebut") it.lokasi else saran.gedung,
+                deskripsi = deskripsi,
+                kategori = saran.kategori,
+                urgensi = saran.urgensi,
+                pesan = null,
+            )
+        }
+    }
 
     fun lampirkanFoto(data: ByteArray?) {
         if (data != null) _uiState.update { it.copy(foto = data) }

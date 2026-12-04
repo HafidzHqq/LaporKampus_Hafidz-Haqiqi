@@ -6,12 +6,12 @@ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
-fun buatClient() = HttpClient {
+fun buatClient(timeoutMillis: Long = 10_000L) = HttpClient {
     install(ContentNegotiation) {
         json(Json { ignoreUnknownKeys = true })
     }
     install(HttpTimeout) {
-        requestTimeoutMillis = 10_000
+        requestTimeoutMillis = timeoutMillis
     }
     expectSuccess = true
 }

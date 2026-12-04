@@ -19,6 +19,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.myapplication.ai.AsistenGemini
+import com.example.myapplication.ai.AsistenLaporan
+import com.example.myapplication.ai.AsistenPalsu
 import com.example.myapplication.data.DriverFactory
 import com.example.myapplication.data.LaporanApi
 import com.example.myapplication.data.Sumber
@@ -34,6 +37,8 @@ import com.example.myapplication.nav.RuteForm
 import com.example.myapplication.nav.RuteProfil
 import com.example.myapplication.nav.TAB
 import com.example.myapplication.nav.pindahTab
+import com.example.myapplication.ui.AsistenScreen
+import com.example.myapplication.ui.AsistenViewModel
 import com.example.myapplication.ui.DaftarScreen
 import com.example.myapplication.ui.DaftarViewModel
 import com.example.myapplication.ui.DetailViewModel
@@ -49,11 +54,19 @@ val contohLaporan = listOf(
 )
 
 @Composable
-fun App(driverFactory: DriverFactory) = MaterialTheme {
+fun App(
+    driverFactory: DriverFactory,
+    geminiApiKey: String = "",
+) = MaterialTheme {
     val db = remember { LaporKampusDb(driverFactory.createDriver()) }
-    val api = remember { LaporanApi(buatClient()) }
+    val client = remember { buatClient(timeoutMillis = 15_000L) }
+    val api = remember { LaporanApi(client) }
     val sumberOffline = remember { SumberLaporanOffline(db, api) }
     val sumberJaringan: Sumber<Laporan> = remember { SumberLaporanJaringan(api) }
+    val asisten: AsistenLaporan = remember {
+        if (geminiApiKey.isNotBlank()) AsistenGemini(client, geminiApiKey) else AsistenPalsu()
+    }
+    val formVm = viewModel { FormLaporanViewModel(sumberJaringan, db.drafQueries) }
     val nav = rememberNavController()
     Scaffold(
         bottomBar = {
@@ -94,13 +107,22 @@ fun App(driverFactory: DriverFactory) = MaterialTheme {
                 )
             }
             composable<RuteForm> {
-                val vm = viewModel { FormLaporanViewModel(sumberJaringan, db.drafQueries) }
                 FormLaporanScreen(
                     selesai = { nav.popBackStack() },
-                    vm = vm,
+                    vm = formVm,
                 )
             }
-            composable<RuteAsisten> { Text("Asisten AI, diisi di Modul 9") }
+            composable<RuteAsisten> {
+                val vm = viewModel { AsistenViewModel(asisten) }
+                AsistenScreen(
+                    vm = vm,
+                    onPakaiSaran = { saran, deskripsi ->
+                        formVm.terapkanSaran(saran, deskripsi)
+                        nav.navigate(RuteForm)
+                    },
+                    onIsiManual = { nav.navigate(RuteForm) },
+                )
+            }
             composable<RuteProfil> { Text("Profil") }
         }
     }
