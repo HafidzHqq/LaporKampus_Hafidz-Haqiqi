@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -18,6 +19,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.myapplication.data.LaporanApi
+import com.example.myapplication.data.Sumber
+import com.example.myapplication.data.SumberLaporanJaringan
+import com.example.myapplication.data.buatClient
 import com.example.myapplication.model.Laporan
 import com.example.myapplication.model.StatusLaporan
 import com.example.myapplication.nav.RuteAsisten
@@ -27,9 +32,11 @@ import com.example.myapplication.nav.RuteForm
 import com.example.myapplication.nav.RuteProfil
 import com.example.myapplication.nav.TAB
 import com.example.myapplication.nav.pindahTab
+import com.example.myapplication.ui.DaftarScreen
+import com.example.myapplication.ui.DaftarViewModel
 import com.example.myapplication.ui.DetailViewModel
 import com.example.myapplication.ui.FormLaporanScreen
-import com.example.myapplication.ui.LayarDaftar
+import com.example.myapplication.ui.FormLaporanViewModel
 import com.example.myapplication.ui.LayarDetail
 
 val contohLaporan = listOf(
@@ -40,6 +47,9 @@ val contohLaporan = listOf(
 
 @Composable
 fun App() = MaterialTheme {
+    val sumber: Sumber<Laporan> = remember {
+        SumberLaporanJaringan(LaporanApi(buatClient()))
+    }
     val nav = rememberNavController()
     Scaffold(
         bottomBar = {
@@ -62,7 +72,9 @@ fun App() = MaterialTheme {
             modifier = Modifier.padding(padding),
         ) {
             composable<RuteBeranda> {
-                LayarDaftar(
+                val vm = viewModel { DaftarViewModel(sumber) }
+                DaftarScreen(
+                    vm = vm,
                     bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
                     bukaForm = { nav.navigate(RuteForm) },
                 )
@@ -78,7 +90,11 @@ fun App() = MaterialTheme {
                 )
             }
             composable<RuteForm> {
-                FormLaporanScreen(selesai = { nav.popBackStack() })
+                val vm = viewModel { FormLaporanViewModel(sumber) }
+                FormLaporanScreen(
+                    selesai = { nav.popBackStack() },
+                    vm = vm,
+                )
             }
             composable<RuteAsisten> { Text("Asisten AI, diisi di Modul 9") }
             composable<RuteProfil> { Text("Profil") }

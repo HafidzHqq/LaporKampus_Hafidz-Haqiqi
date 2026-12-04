@@ -18,6 +18,10 @@ Proyek latihan Kotlin Multiplatform & Compose Multiplatform (Android, iOS, Deskt
 - **Pertemuan 5:**
   - `commonMain/nav`: `Rute.kt` (`@Serializable`), `Tab.kt`, `PindahTab.kt` (`popUpTo` + `saveState` + `launchSingleTop` + `restoreState`).
   - `commonMain/ui`: `DetailUiState`, `DetailViewModel` (`stateIn`), `LayarDetail` (3 keadaan + update status reaktif), `FormLaporanScreen` dengan `LaunchedEffect` + `selesai`, dan `NavHost` + `NavigationBar` di `App.kt`.
+- **Pertemuan 6:**
+  - `commonMain/data`: `StatusHttp.kt` (`artiStatus` dengan cabang `3xx`), `LaporanDto.kt` (`LaporanDto`, `LaporanBaruDto`, `keLaporan()`), `Jaringan.kt` (`buatClient()` dengan `ContentNegotiation`, `ignoreUnknownKeys = true`, `HttpTimeout` 10 detik, `expectSuccess = true`), `LaporanApi.kt` (`GET` & `POST`), `Pesan.kt` (`pesanUntuk`), `Sumber.kt` (`semua`, `ambil`, `pantau`, `kirim`), dan `SumberLaporanJaringan.kt`.
+  - `commonMain/ui`: `DaftarUiState` (`sealed interface`: `Memuat`, `Berhasil`, `Gagal`), `DaftarViewModel`, `DaftarScreen` + `PesanGagal` ("Coba lagi"), dan `FormLaporanViewModel` yang memanggil `sumber.kirim`.
+  - Konfigurasi engine Ktor per platform (`OkHttp` di `androidMain`, `Darwin` di `iosMain`, `CIO` di `jvmMain`) dan izin `android.permission.INTERNET` di `AndroidManifest.xml`.
 
 ## Peta Navigasi LaporKampus
 ```text

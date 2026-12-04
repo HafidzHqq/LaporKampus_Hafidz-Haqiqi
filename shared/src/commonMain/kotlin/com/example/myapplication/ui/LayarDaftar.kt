@@ -40,8 +40,11 @@ fun LayarDaftar(
 }
 
 @Composable
-fun LayarDaftar(bukaDetail: (Int) -> Unit, bukaForm: () -> Unit) {
-    val daftar by PenyimpananLaporan.daftar.collectAsState()
+fun LayarDaftar(
+    daftar: List<Laporan>,
+    bukaDetail: (Int) -> Unit,
+    bukaForm: () -> Unit,
+) {
     Scaffold(
         floatingActionButton = {
             FloatingActionButton(onClick = bukaForm) {
@@ -53,6 +56,12 @@ fun LayarDaftar(bukaDetail: (Int) -> Unit, bukaForm: () -> Unit) {
             DaftarLaporan(daftar, onPilih = { bukaDetail(it.id) })
         }
     }
+}
+
+@Composable
+fun LayarDaftar(bukaDetail: (Int) -> Unit, bukaForm: () -> Unit) {
+    val daftar by PenyimpananLaporan.daftar.collectAsState()
+    LayarDaftar(daftar = daftar, bukaDetail = bukaDetail, bukaForm = bukaForm)
 }
 
 @Composable
