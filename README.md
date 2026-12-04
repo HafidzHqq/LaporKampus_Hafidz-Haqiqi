@@ -22,6 +22,10 @@ Proyek latihan Kotlin Multiplatform & Compose Multiplatform (Android, iOS, Deskt
   - `commonMain/data`: `StatusHttp.kt` (`artiStatus` dengan cabang `3xx`), `LaporanDto.kt` (`LaporanDto`, `LaporanBaruDto`, `keLaporan()`), `Jaringan.kt` (`buatClient()` dengan `ContentNegotiation`, `ignoreUnknownKeys = true`, `HttpTimeout` 10 detik, `expectSuccess = true`), `LaporanApi.kt` (`GET` & `POST`), `Pesan.kt` (`pesanUntuk`), `Sumber.kt` (`semua`, `ambil`, `pantau`, `kirim`), dan `SumberLaporanJaringan.kt`.
   - `commonMain/ui`: `DaftarUiState` (`sealed interface`: `Memuat`, `Berhasil`, `Gagal`), `DaftarViewModel`, `DaftarScreen` + `PesanGagal` ("Coba lagi"), dan `FormLaporanViewModel` yang memanggil `sumber.kirim`.
   - Konfigurasi engine Ktor per platform (`OkHttp` di `androidMain`, `Darwin` di `iosMain`, `CIO` di `jvmMain`) dan izin `android.permission.INTERNET` di `AndroidManifest.xml`.
+- **Pertemuan 7:**
+  - SQLDelight (`LaporKampusDb` di `id.ac.itera.laporkampus.db`): `Laporan.sq` (`semua`, `byId`, `simpan`, `hapusSemua`) dan `Draf.sq` (`simpanDraf`, `ambilDraf`, `hapusDraf`).
+  - `DriverFactory` (`expect`/`actual` untuk Android, iOS, dan Desktop JVM).
+  - `Pemetaan.kt` (`LaporanEntity.keLaporan()`), `SumberLaporanOffline.kt` (`pantauSemua` dengan `asFlow().mapToList`, `segarkan` dalam `db.transaction`), `DaftarViewModel` & `DaftarScreen` (offline-first dengan banner pesan offline + tombol `Coba lagi`), serta `FormLaporanViewModel` (auto-save draf dengan `debounce(500)` dan `hapusDraf()` saat terkirim).
 
 ## Peta Navigasi LaporKampus
 ```text

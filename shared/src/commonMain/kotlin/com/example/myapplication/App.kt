@@ -19,9 +19,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.myapplication.data.DriverFactory
 import com.example.myapplication.data.LaporanApi
 import com.example.myapplication.data.Sumber
 import com.example.myapplication.data.SumberLaporanJaringan
+import com.example.myapplication.data.SumberLaporanOffline
 import com.example.myapplication.data.buatClient
 import com.example.myapplication.model.Laporan
 import com.example.myapplication.model.StatusLaporan
@@ -38,6 +40,7 @@ import com.example.myapplication.ui.DetailViewModel
 import com.example.myapplication.ui.FormLaporanScreen
 import com.example.myapplication.ui.FormLaporanViewModel
 import com.example.myapplication.ui.LayarDetail
+import id.ac.itera.laporkampus.db.LaporKampusDb
 
 val contohLaporan = listOf(
     Laporan(1, "Proyektor mati", "GKU 1 R201", null),
@@ -46,10 +49,11 @@ val contohLaporan = listOf(
 )
 
 @Composable
-fun App() = MaterialTheme {
-    val sumber: Sumber<Laporan> = remember {
-        SumberLaporanJaringan(LaporanApi(buatClient()))
-    }
+fun App(driverFactory: DriverFactory) = MaterialTheme {
+    val db = remember { LaporKampusDb(driverFactory.createDriver()) }
+    val api = remember { LaporanApi(buatClient()) }
+    val sumberOffline = remember { SumberLaporanOffline(db, api) }
+    val sumberJaringan: Sumber<Laporan> = remember { SumberLaporanJaringan(api) }
     val nav = rememberNavController()
     Scaffold(
         bottomBar = {
@@ -72,7 +76,7 @@ fun App() = MaterialTheme {
             modifier = Modifier.padding(padding),
         ) {
             composable<RuteBeranda> {
-                val vm = viewModel { DaftarViewModel(sumber) }
+                val vm = viewModel { DaftarViewModel(sumberOffline) }
                 DaftarScreen(
                     vm = vm,
                     bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
@@ -90,7 +94,7 @@ fun App() = MaterialTheme {
                 )
             }
             composable<RuteForm> {
-                val vm = viewModel { FormLaporanViewModel(sumber) }
+                val vm = viewModel { FormLaporanViewModel(sumberJaringan, db.drafQueries) }
                 FormLaporanScreen(
                     selesai = { nav.popBackStack() },
                     vm = vm,
