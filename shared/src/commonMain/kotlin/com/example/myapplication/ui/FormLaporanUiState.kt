@@ -7,6 +7,7 @@ data class FormLaporanUiState(
     val prioritas: Int = 3,
     val sedangMengirim: Boolean = false,
     val pesan: String? = null,
+    val foto: ByteArray? = null,
 ) {
     val galatJudul: String?
         get() = if (judul.isNotEmpty() && judul.trim().length < 3) {

@@ -53,6 +53,10 @@ class FormLaporanViewModel(
     fun ubahDeskripsi(teks: String) =
         _uiState.update { it.copy(deskripsi = teks, pesan = null) }
 
+    fun lampirkanFoto(data: ByteArray?) {
+        if (data != null) _uiState.update { it.copy(foto = data) }
+    }
+
     fun kosongkan() {
         q?.hapusDraf()
         _uiState.update { FormLaporanUiState() }

@@ -26,6 +26,9 @@ Proyek latihan Kotlin Multiplatform & Compose Multiplatform (Android, iOS, Deskt
   - SQLDelight (`LaporKampusDb` di `id.ac.itera.laporkampus.db`): `Laporan.sq` (`semua`, `byId`, `simpan`, `hapusSemua`) dan `Draf.sq` (`simpanDraf`, `ambilDraf`, `hapusDraf`).
   - `DriverFactory` (`expect`/`actual` untuk Android, iOS, dan Desktop JVM).
   - `Pemetaan.kt` (`LaporanEntity.keLaporan()`), `SumberLaporanOffline.kt` (`pantauSemua` dengan `asFlow().mapToList`, `segarkan` dalam `db.transaction`), `DaftarViewModel` & `DaftarScreen` (offline-first dengan banner pesan offline + tombol `Coba lagi`), serta `FormLaporanViewModel` (auto-save draf dengan `debounce(500)` dan `hapusDraf()` saat terkirim).
+- **Pertemuan 8:**
+  - `commonMain/platform` & `commonMain/domain`: `PenyediaLokasi` (`Koordinat`), `gedungTerdekat()`, `Pemberitahu` + `PemberitahuPalsu`, dan `expect fun rememberAmbilFoto`.
+  - `androidMain`, `iosMain`, `jvmMain`: `actual fun rememberAmbilFoto` per platform, `TombolFoto` + `bukaPengaturan` (`Settings.ACTION_APPLICATION_DETAILS_SETTINGS`), izin `CAMERA` & `VIBRATE` di `AndroidManifest.xml`, serta `NSCameraUsageDescription` di `Info.plist`.
 
 ## Peta Navigasi LaporKampus
 ```text

@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.myapplication.platform.rememberAmbilFoto
 
 @Composable
 fun FormLaporanScreen(
@@ -21,6 +22,7 @@ fun FormLaporanScreen(
     vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() },
 ) {
     val state by vm.uiState.collectAsState()
+    val ambilFoto = rememberAmbilFoto { vm.lampirkanFoto(it) }
     LaunchedEffect(state.pesan) {
         if (state.pesan == "Laporan terkirim") selesai()
     }
@@ -31,6 +33,10 @@ fun FormLaporanScreen(
         KolomTeks("Judul", state.judul, vm::ubahJudul, pesanGalat = state.galatJudul)
         KolomTeks("Lokasi", state.lokasi, vm::ubahLokasi)
         KolomTeks("Deskripsi", state.deskripsi, vm::ubahDeskripsi)
+        OutlinedButton(onClick = ambilFoto) {
+            Text("Ambil foto bukti")
+        }
+        state.foto?.let { Text("Foto terlampir, ${it.size / 1024} KB") }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = vm::kirim, enabled = state.bisaKirim) {
                 Text(if (state.sedangMengirim) "Mengirim..." else "Kirim")
